@@ -32,7 +32,7 @@ export function SiteHeader() {
 
         <nav className="hidden flex-1 items-center gap-1 md:flex">
           {nav.map(({ to, label, icon: Icon }) => {
-            const active = pathname === to || (to !== "/" && pathname.startsWith(to));
+            const active = pathname.startsWith(to);
             return (
               <Link
                 key={to}
