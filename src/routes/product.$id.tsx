@@ -64,7 +64,7 @@ function ProductPage() {
             <img src={product.images[activeImg]} alt={product.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110" />
           </div>
           <div className="grid grid-cols-4 gap-2">
-            {product.images.map((src, i) => (
+            {product.images.map((src: string, i: number) => (
               <button
                 key={i}
                 onClick={() => setActiveImg(i)}
@@ -134,7 +134,7 @@ function ProductPage() {
 
             <TabsContent value="specs" className="mt-4">
               <dl className="divide-y divide-border rounded-xl border border-border bg-card">
-                {Object.entries(product.specs).map(([k, v]) => (
+                {Object.entries(product.specs as Record<string, string>).map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[1fr_2fr] gap-4 p-3 text-sm">
                     <dt className="text-muted-foreground">{k}</dt>
                     <dd>{v}</dd>
